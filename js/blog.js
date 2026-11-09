@@ -19,10 +19,10 @@ if (posts.length === 0) {
         image.src = post.image;
         image.alt = post.title;
 
-        // Post title
+        // Post title 
         const title = document.createElement("a");
         title.textContent = post.title;
-        title.href = `blog-post.html?id=${post.id}`;
+        title.href = `dashboard/single-post.html?id=${post.id}`;
 
 
         // Article excerpt
