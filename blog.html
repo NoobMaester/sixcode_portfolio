@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog - Aladdin</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src = "index.js" defer></script>
+    <script src="/js/blog.js" defer></script>
+  </head>
+  <body>
+    <header class="container">
+      <nav class="navbar" aria-label="Main navigation">
+        <a class="logo" href="/">Portfolio<span class="highlight">.</span></a>
+
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <ul class="navLinks" id="navLinks">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <button class="btn-2">
+          <i class="fa-solid fa-download"></i>
+          Download CV
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="blog-hero" class="container">
+        <h1>My Blog</h1>
+        <div class="blog-content">
+          <div class="blog-text">
+            <h2>
+              Thoughts, ideas and <br />
+              <span class="highlight">Real work.</span>
+            </h2>
+            <p>
+              Welcome to my blog! Here, I share my thoughts, experiences, and
+              insights on web development, technology trends, and personal
+              growth. Stay tuned for regular updates and feel free to engage
+              with the content!
+            </p>
+          </div>
+          <img src="img/blog.jpg" alt="blog image" />
+        </div>
+      </section>
+
+      <!-- filter -->
+
+      <section class="container">
+        <div class="blog-filter">
+          <span class="blog-search"
+            ><i class="fa-solid fa-magnifying-glass"></i
+            ><input type="text" placeholder="Search blog posts..."
+          /></span>
+          <ul class="blog-categories">
+            <li><a href="#">Web Development</a></li>
+            <li><a href="#">JavaScript</a></li>
+            <li><a href="#">CSS</a></li>
+            <li><a href="#">Personal Growth</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- blog posts -->
+
+      <section id="blog-posts" class="container">
+        <h2>Recent Posts</h2>
+        <ul id="blogPosts" class="blog-posts">
+          
+        </ul>
+      </section>
+    </main>
+
+    <footer class="container">
+      <div class="footer">
+        <p>Copyright &copy; 2026 Portfolio Inc.</p>
+        <a href="#home">Back to top</a>
+      </div>
+    </footer>
+  </body>
+</html>

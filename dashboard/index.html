@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="../js/dashboard.js" defer></script>
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <title>Dashboard - Blog</title>
+  </head>
+  <body>
+    <div class="dashboard-layout">
+      <aside id="dashboardSidebar" class="sidebar">
+        <a href="../index.html" class="logo">Portfolio.</a>
+
+        <nav class="sidebar-nav">
+          <a href="#" class="active">Overview</a>
+          <a href="#">All Posts</a>
+          <a href="#">Categories</a>
+          <a href="#">Settings</a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="logout">Logout</button>
+        </div>
+      </aside>
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+      <main class="dashboard-main">
+        <section class="dashboard-welcome">
+          <div class="welcome-heading">
+            <button
+              class="sidebar-toggle"
+              id="sidebarToggle"
+              aria-label="Open dashboard navigation"
+              aria-expanded="false"
+              aria-controls="dashboardSidebar"
+            >
+              <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div>
+              <h1>Welcome, <span id="user-name"></span></h1>
+              <p>Manage your blog posts and content.</p>
+            </div>
+          </div>
+
+          <button id="create-post">
+            <i class="fa-solid fa-plus"></i>
+            New Post
+          </button>
+        </section>
+
+        
+
+        <section class="posts-section">
+          <div class="posts-header">
+            <h2>Recent Posts</h2>
+          </div>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Post Title</th>
+                  <th>Author</th>
+                  <th>Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+
+              <tbody id="posts"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
