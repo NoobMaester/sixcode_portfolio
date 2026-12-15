@@ -126,6 +126,17 @@
     opacity: 0.85;
 }
 
+.current-image-preview {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #343741;
+    margin-bottom: 0.5rem;
+}
+
 @media (max-width: 550px) {
     .create-post-main {
         width: calc(100% - 2rem);

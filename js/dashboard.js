@@ -1,3 +1,4 @@
+
 const currentUser = JSON.parse(localStorage.getItem("loggedInUser"));
 
 if (!currentUser) {

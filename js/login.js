@@ -1,5 +1,6 @@
 const form = document.getElementById("loginForm");
 const message = document.getElementById("message");
+
 form.addEventListener("submit", (e) => {
     e.preventDefault();
 
@@ -24,5 +25,6 @@ form.addEventListener("submit", (e) => {
     //save current user to local storage
     localStorage.setItem("loggedInUser", JSON.stringify(currentUser));
     form.reset();
+    
     window.location.href = "../dashboard/index.html";
 })

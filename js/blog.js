@@ -1,10 +1,36 @@
+//base url
+const API_URL = "https://portfolio-backend-lp8h.onrender.com/api";
+
+
 const blogPosts = document.getElementById("blogPosts");
 
 // Retrieve all published posts
-const posts = JSON.parse(localStorage.getItem("posts")) || [];
+//const posts = JSON.parse(localStorage.getItem("posts")) || [];
+let posts = [];
+
+async function fetchPosts() {
+    try {
+        const response = await fetch(`${API_URL}/blogs`);
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch blog posts");
+        }
+
+        const result = await response.json();
+        posts = result.data;
+
+        renderPosts();
+    } catch (error) {
+        console.error("Error fetching posts:", error);
+        blogPosts.textContent = "Unable to load blog posts.";
+    }
+}
+
 
 //sort from newest to old
 posts.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+const renderPosts = () => {
 
 if (posts.length === 0) {
     blogPosts.textContent = "No blog posts available yet.";
@@ -28,7 +54,7 @@ if (posts.length === 0) {
         // Article excerpt
         const excerpt = document.createElement("p");
         excerpt.textContent = post.content.length > 140
-            ? post.content.slice(0, 120) + "..."
+            ? post.content.slice(0, 120) + " ..."
             : post.content;
 
         // Author and date
@@ -47,5 +73,9 @@ if (posts.length === 0) {
         card.append(image, title, excerpt, postInfo);
 
         blogPosts.appendChild(card);
+
+        console.log(posts.length)
     });
 }
+}
+fetchPosts();

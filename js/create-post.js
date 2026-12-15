@@ -10,7 +10,6 @@ if (!currentUser) {
 
         // Get the values when the form is submitted
         const title = document.getElementById("title").value.trim();
-        //const image = document.getElementById("image").value.trim();
         const imageFile = document.getElementById("image").files[0];
         const content = document.getElementById("content").value.trim();
 
@@ -34,7 +33,6 @@ if (!currentUser) {
         const posts = JSON.parse(localStorage.getItem("posts")) || [];
 
         // Create a new post object
-
 
         reader.onload = () => {
         const posts = JSON.parse(localStorage.getItem("posts")) || [];

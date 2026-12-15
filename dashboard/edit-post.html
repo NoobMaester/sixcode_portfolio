@@ -32,8 +32,20 @@
             </div>
 
             <div class="form-group">
-                <label for="image">Featured Image URL</label>
-                <input type="url" id="image" required>
+                <label>Current Featured Image</label>
+    <img
+        id="current-image"
+        src=""
+        alt="Current featured image"
+        class="current-image-preview"
+    >
+
+    <label for="image">Replace Featured Image (Optional)</label>
+    <input
+        type="file"
+        id="image"
+        accept="image/*"
+    >
             </div>
 
             <div class="form-group">

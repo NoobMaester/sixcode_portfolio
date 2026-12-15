@@ -6,6 +6,7 @@ const postId = params.get("id");
 //get posts
 const posts = JSON.parse(localStorage.getItem("posts")) || [];
 
+
 //gets the right post
 const post = posts.find((post) => {
   return post.id === postId
