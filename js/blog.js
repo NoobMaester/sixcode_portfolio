@@ -1,28 +1,17 @@
-//base url
-const API_URL = "https://portfolio-backend-lp8h.onrender.com/api";
-
 
 const blogPosts = document.getElementById("blogPosts");
 
 // Retrieve all published posts
-//const posts = JSON.parse(localStorage.getItem("posts")) || [];
 let posts = [];
 
 async function fetchPosts() {
     try {
-        const response = await fetch(`${API_URL}/blogs`);
-
-        if (!response.ok) {
-            throw new Error("Failed to fetch blog posts");
-        }
-
-        const result = await response.json();
+        const result = await apiRequest("/blogs");
         posts = result.data;
-
         renderPosts();
     } catch (error) {
-        console.error("Error fetching posts:", error);
-        blogPosts.textContent = "Unable to load blog posts.";
+        console.error(error);
+        blogPosts.textContent = error.message;
     }
 }
 
@@ -42,7 +31,7 @@ if (posts.length === 0) {
 
         // Featured image
         const image = document.createElement("img");
-        image.src = post.image;
+        image.src = post.image_url;
         image.alt = post.title;
 
         // Post title 
@@ -53,19 +42,19 @@ if (posts.length === 0) {
 
         // Article excerpt
         const excerpt = document.createElement("p");
-        excerpt.textContent = post.content.length > 140
-            ? post.content.slice(0, 120) + " ..."
-            : post.content;
+        excerpt.textContent = post.description.length > 140
+            ? post.description.slice(0, 120) + " ..."
+            : post.description;
 
         // Author and date
         const postInfo = document.createElement("div");
         postInfo.classList.add("post-info");
 
         const author = document.createElement("span");
-        author.textContent = `Author by ${post.author}`;
+        author.textContent = `Author by ${post.author.name}`;
 
         const date = document.createElement("span");
-        date.textContent = new Date(post.date).toLocaleDateString();
+        date.textContent = new Date(post.created_at).toLocaleDateString();
 
         postInfo.append(author, date);
 
@@ -73,8 +62,6 @@ if (posts.length === 0) {
         card.append(image, title, excerpt, postInfo);
 
         blogPosts.appendChild(card);
-
-        console.log(posts.length)
     });
 }
 }
