@@ -1,3 +1,4 @@
+console.log("DASHBOARD JS RUNNING");
 
 const currentUser = JSON.parse(localStorage.getItem("loggedInUser"));
 
@@ -7,6 +8,7 @@ if (!currentUser) {
   const logoutButton = document.querySelector(".logout");
 
   logoutButton.addEventListener("click", () => {
+    localStorage.removeItem("token");
     localStorage.removeItem("loggedInUser");
     window.location.href = "../login.html";
   });
@@ -16,14 +18,16 @@ if (!currentUser) {
 
   const postsList = document.getElementById("posts");
 
-  function renderPosts() {
-    const posts = JSON.parse(localStorage.getItem("posts")) || [];
-    
-    //sort posts new to old
+  async function renderPosts() {
+    try{
+        const result = await apiRequest("/blogs");
+        const posts = result.data;
+
+        //sort posts new to old
     posts.sort((a, b) => new Date(b.date) - new Date(a.date))
 
     // Only show posts belonging to the logged-in user
-    const userPosts = posts.filter((post) => post.authorId === currentUser.id);
+    const userPosts = posts.filter((post) => Number(post.authorId) === Number(currentUser.id));
 
     postsList.innerHTML = "";
 
@@ -47,10 +51,10 @@ if (!currentUser) {
       titleCell.textContent = post.title;
 
       const authorCell = document.createElement("td");
-      authorCell.textContent = post.author;
+      authorCell.textContent = post.author.name;
 
       const dateCell = document.createElement("td");
-      dateCell.textContent = new Date(post.date).toLocaleDateString();
+      dateCell.textContent = new Date(post.created_at).toLocaleDateString();
 
       const actionsCell = document.createElement("td");
 
@@ -71,11 +75,15 @@ if (!currentUser) {
       row.append(titleCell, authorCell, dateCell, actionsCell);
       postsList.appendChild(row);
     });
+    } catch (error) {
+      console.error("Failed to load dashboard posts:", error);
+        postsList.textContent = error.message;
+    }
   }
   renderPosts();
 
   //edit and delete post
-  postsList.addEventListener("click", (e) => {
+  postsList.addEventListener("click", async (e) => {
     const button = e.target.closest("button")
 
     if(!button) return;
@@ -95,15 +103,16 @@ if (!currentUser) {
 
       if (!confirmDelete) return;
 
-      const posts = JSON.parse(localStorage.getItem("posts")) || [];
+      try {
+        await apiRequest(`/blogs/${postId}`, {
+        method: "DELETE"
+    });
 
-      const updatedPosts = posts.filter((post) => {
-        return post.id !== postId || post.authorId !== currentUser.id;
-      });
-
-      localStorage.setItem("posts", JSON.stringify(updatedPosts));
-
-      renderPosts();
+    renderPosts();
+    } catch (error) {
+    console.error(error);
+    alert(error.message);
+}
     }
   });
 }

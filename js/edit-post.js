@@ -2,100 +2,102 @@
 const params = new URLSearchParams(window.location.search);
 const postId = params.get("id");
 
-
-
-//get posts and the losgged in user
-const currentUser = JSON.parse(localStorage.getItem("loggedInUser"));
-const posts = JSON.parse(localStorage.getItem("posts")) || [];
-
-const post = posts.find((post) => {
-  return post.id === postId && post.authorId === currentUser?.id;
-});
-
-
-
-//select fields
 const titleInput = document.getElementById("title");
 const imageInput = document.getElementById("image");
 const contentInput = document.getElementById("content");
-const currentImage = document.getElementById("current-image")
+const currentImage = document.getElementById("current-image");
+const form = document.getElementById("editPostForm");
 
-if (!currentUser) {
-  window.location.href = "../login.html";
-} else if (!post) {
-  alert("Post not found or you don't have permission to edit it.");
-  window.location.href = "index.html";
-} else {
-  titleInput.value = post.title;
-  contentInput.value = post.content;
-  currentImage.src = post.image;
+async function loadPost() {
+    try {
+        if (!localStorage.getItem("token")) {
+            window.location.href = "../login.html";
+            return;
+        }
 
-  //submit
-  const form = document.getElementById("editPostForm");
+        // Verify authenticated user
+        const userResult = await apiRequest("/auth/me");
+        const currentUser = userResult.data;
 
-  form.addEventListener("submit", (e) => {
+        // Retrieve post
+        const result = await apiRequest(`/blogs/${postId}`);
+        const post = result.data;
+
+        // Check post ownership
+        if (Number(post.authorId) !== Number(currentUser.id)) {
+            alert("You don't have permission to edit this post.");
+            window.location.href = "index.html";
+            return;
+        }
+
+        // Populate form
+        titleInput.value = post.title;
+        contentInput.value = post.description;
+        currentImage.src = post.image_url || "";
+
+    } catch (error) {
+        console.error("Failed to load post:", error);
+        alert(error.message);
+        window.location.href = "index.html";
+    }
+}
+
+loadPost();
+
+// Submit updated post
+form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     const updatedTitle = titleInput.value.trim();
     const updatedContent = contentInput.value.trim();
     const imageFile = imageInput.files[0];
 
-    if (imageFile) {
-      if (!imageFile.type.startsWith("image/")) {
-        alert("Please select a valid image file.");
-        return
-      }
-
-      if (imageFile.size > 1024 * 1024) {
-        alert("Image must be smaller than 1MB.");
+    if (!updatedTitle || !updatedContent) {
+        alert("Please complete all required fields.");
         return;
-      }
     }
 
-    //update the post using selected image or keep the existing one
-    function updatePost(updatedImage){
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
 
-      // Get the latest posts from Local Storage
-      const latestPosts = JSON.parse(localStorage.getItem("posts")) || [];
-
-      // Find the post we want to update
-      const postIndex = latestPosts.findIndex((post)=> {
-        return post.id === postId && post.authorId === currentUser.id;
-      });
-      if (postIndex === -1) {
-        alert("Post not found you don't have permission to edit it.");
+    if (imageFile && !allowedTypes.includes(imageFile.type)) {
+        alert("Please select a JPG, PNG, or WEBP image.");
         return;
-      }
-
-      // Update the post
-      latestPosts[postIndex] = {
-        ...latestPosts[postIndex],
-        title: updatedTitle,
-        image: updatedImage,
-        content: updatedContent
-      };
-
-      // Save the updated collection
-      localStorage.setItem("posts", JSON.stringify(latestPosts));
-      alert("Post updated successfully");
-      window.location.href = "index.html";
     }
 
+    if (imageFile && imageFile.size > 5 * 1024 * 1024) {
+        alert("Image must be smaller than 5MB.");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("title", updatedTitle);
+    formData.append("description", updatedContent);
+
     if (imageFile) {
-            const reader = new FileReader();
+        formData.append("image", imageFile);
+    }
 
-            reader.onload = () => {
-                updatePost(reader.result);
-            };
+    try {
+        const submitButton = form.querySelector('[type="submit"]');
+        submitButton.disabled = true;
 
-            reader.onerror = () => {
-                alert("There was a problem reading the selected image.");
-            };
+        await apiRequest(`/blogs/${postId}`, {
+            method: "PUT",
+            body: formData
+        });
 
-            reader.readAsDataURL(imageFile);
-        } else {
-            //keep the existing image
-            updatePost(post.image);
-        }    
-  });
-}
+        alert("Post updated successfully!");
+        window.location.href = "./index.html";
+
+    } catch (error) {
+        console.error("Post update failed:", error);
+        alert(error.message);
+    } finally {
+        const submitButton = form.querySelector('[type="submit"]');
+        if (submitButton) submitButton.disabled = false;
+    }
+});
